@@ -1,0 +1,34 @@
+/* Only hide dedicated ad surfaces. Leave the video, ad controls, creator
+   disclosures, and ordinary results alone. Removing the attribute undoes it. */
+html[data-quietplay-hide] :is(
+  ytd-ad-slot-renderer,
+  ytd-display-ad-renderer,
+  ytd-in-feed-ad-layout-renderer,
+  ytd-promoted-video-renderer,
+  ytd-compact-promoted-video-renderer,
+  ytd-promoted-sparkles-web-renderer,
+  ytd-promoted-sparkles-text-search-renderer,
+  ytd-search-pyv-renderer,
+  ytd-banner-promo-renderer[is-ad],
+  ytd-video-masthead-ad-v3-renderer,
+  ytd-page-top-ad-layout-renderer,
+  ytd-action-companion-ad-renderer,
+  ytd-companion-slot-renderer,
+  ytd-statement-banner-renderer[is-ad],
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+  #masthead-ad,
+  #player-ads,
+  #panels > ytd-ads-engagement-panel-content-renderer,
+  #secondary #companion
+) {
+  display: none !important;
+}
+
+/* Collapse empty grid cells as well as the ad inside them. */
+@supports selector(:has(*)) {
+  html[data-quietplay-hide] ytd-rich-item-renderer:has(
+    :is(ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-display-ad-renderer)
+  ) {
+    display: none !important;
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuietPlay for YouTube</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="28" height="28" alt="">
+    <h1>QuietPlay</h1>
+    <span>for YouTube</span>
+  </header>
+  <main>
+    <label class="master" for="enabled">
+      <span class="copy">
+        <strong id="headline">Ad protection</strong>
+        <span id="summary">Loading settings…</span>
+      </span>
+      <input type="checkbox" role="switch" id="enabled" aria-label="Ad protection"
+             aria-describedby="summary" disabled>
+    </label>
+    <fieldset id="features" aria-label="YouTube ad controls" disabled>
+      <label for="skip">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 5.7a.7.7 0 0 1 1.1-.6l9.3 6.3a.7.7 0 0 1 0 1.2l-9.3 6.3a.7.7 0 0 1-1.1-.6Z M19 5v14"/>
+        </svg>
+        <span class="copy">
+          <strong id="skip-title">Auto-skip ads</strong>
+          <span id="skip-description">Click Skip as soon as it appears.</span>
+        </span>
+        <input type="checkbox" role="switch" id="skip" aria-labelledby="skip-title"
+               aria-describedby="skip-description">
+      </label>
+      <label for="soften">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5"/>
+        </svg>
+        <span class="copy">
+          <strong id="soften-title">Mute &amp; speed up</strong>
+          <span id="soften-description">Only during detected video ads.</span>
+        </span>
+        <input type="checkbox" role="switch" id="soften" aria-labelledby="soften-title"
+               aria-describedby="soften-description">
+      </label>
+      <label for="hide">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <path d="M7 9h10M7 13h4m4 0 3 3m0-3-3 3"/>
+        </svg>
+        <span class="copy">
+          <strong id="hide-title">Hide sponsored cards</strong>
+          <span id="hide-description">Remove display ads from feeds.</span>
+        </span>
+        <input type="checkbox" role="switch" id="hide" aria-labelledby="hide-title"
+               aria-describedby="hide-description">
+      </label>
+    </fieldset>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <footer role="status" aria-atomic="true">
+    <span id="status">Checking the current tab…</span>
+    <span id="count"></span>
+  </footer>
+</body>
+</html>
